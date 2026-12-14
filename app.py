@@ -46,8 +46,16 @@ def thanh_toan(tien_khach_dua):
     tong_phai_tra = tong_tien_mon + PHI_DONG_GOI
     if tien_khach_dua < tong_phai_tra:
         return -1
+    for ma_mon, so_luong in gio_hang.items():
+        for m in mon:
+            if m["ma"] == ma_mon:
+                m["con_lai"] -= so_luong
+    gio_hang.clear()
     return tien_khach_dua - tong_phai_tra
 
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
+    print("Thêm M01:", them_vao_gio("M01", 2))
+    print("Tổng tiền hàng:", xem_gio_hang())
+    print("Tiền thừa:", thanh_toan(50000))
