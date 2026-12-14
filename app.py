@@ -29,7 +29,9 @@ def xem_gio_hang():
     for ma_mon, so_luong in gio_hang.items():
         for m in mon:
             if m["ma"] == ma_mon:
-                tong_tien += m["gia"] * so_luong
+                thanh_tien = m["gia"] * so_luong
+                print(f"{m['ten']} - SL: {so_luong} - Thành tiền: {thanh_tien}")
+                tong_tien += thanh_tien
     return tong_tien
 
 
